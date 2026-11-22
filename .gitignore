@@ -13,3 +13,12 @@ mobile-check.png
 
 next-env.d.ts
 .edge-shot-profile-mobile*/
+# Credentials and local browser sessions must never enter source control.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+*-shot-profile*/
+*.tsbuildinfo
