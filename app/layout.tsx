@@ -6,15 +6,14 @@ export const metadata: Metadata = {
   description: "made by Sparkle",
   metadataBase: new URL("https://sw8tx.lol"),
   applicationName: "Sparkle",
-  authors: [{ name: "Tyler", url: "https://sw8tx.lol" }],
-  creator: "Tyler",
+  authors: [{ name: "Sparkle", url: "https://sw8tx.lol" }],
+  creator: "Sparkle",
   publisher: "Sparkle",
   category: "portfolio",
   keywords: [
     "sw8tx",
     "sw8tx.lol",
     "Sparkle",
-    "Tyler",
     "custom animated websites",
     "animated portfolio",
     "landing page design",
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "sw8tx | Sparkle Custom Animated Websites and Portfolios",
-    description: "Custom animated websites, landing pages, portfolios and responsive frontend by Tyler.",
+    description: "Custom animated websites, landing pages, portfolios and responsive frontend by Sparkle.",
     url: "https://sw8tx.lol",
     siteName: "Sparkle",
     images: [{ url: "/logo-transparent.png", width: 1024, height: 1024, alt: "Sparkle Logo" }],
@@ -54,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "sw8tx | Sparkle Custom Animated Websites and Portfolios",
-    description: "Custom animated websites, landing pages, portfolios and responsive frontend by Tyler.",
+    description: "Custom animated websites, landing pages, portfolios and responsive frontend by Sparkle.",
     images: ["/logo-transparent.png"],
   },
   icons: {
@@ -72,11 +71,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     url: "https://sw8tx.lol",
     creator: {
       "@type": "Person",
-      name: "Tyler",
+      name: "Sparkle",
       url: "https://sw8tx.lol",
     },
     description:
-      "Custom animated websites, landing pages, portfolios, UI/UX design and responsive frontend by Tyler.",
+      "Custom animated websites, landing pages, portfolios, UI/UX design and responsive frontend by Sparkle.",
     inLanguage: ["en", "de"],
   };
 

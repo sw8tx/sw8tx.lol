@@ -1,6 +1,6 @@
 # sw8tx.lol
 
-Production portfolio site for Sparkle / Tyler Osthoff.
+Production portfolio site for Sparkle.
 
 ## Scripts
 
