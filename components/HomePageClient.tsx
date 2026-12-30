@@ -234,7 +234,7 @@ export function HomePageClient() {
     return state.ok ? `Copied ${DISCORD}` : `Copy blocked. Username: ${DISCORD}`;
   }
 
-  function discordButton(id: string, idle = `Copy Discord: ${DISCORD}`) {
+  function discordButton(id: string, idle = "Copy Discord") {
     return (
       <button type="button" className="btn btn-pink" onClick={() => copy(DISCORD, id)}>
         {discordLabel(id, idle)}
@@ -255,6 +255,7 @@ export function HomePageClient() {
         <nav className="topnav" aria-label="Sections">
           <a href="#work">Work</a>
           <a href="#services">Services</a>
+          <a href="#about">About</a>
           <a href="#contact">Contact</a>
         </nav>
         {discordButton("top", DISCORD)}
@@ -274,7 +275,7 @@ export function HomePageClient() {
               ))}
             </h1>
             <p className="lede">
-              I&apos;m Sparkle. I make the art players see before they press Play: thumbnails that get clicks,
+              I make the art players see before they press Play: thumbnails that get clicks,
               models ready for Studio, and rendered scenes for trailers and ads.
             </p>
             <div className="actions">
@@ -404,6 +405,40 @@ export function HomePageClient() {
                 </button>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="section about" id="about" aria-labelledby="about-title">
+          <div className="about-card">
+            <div className="about-main">
+              <h2 id="about-title">About me</h2>
+              <p>
+                I build every model in my pieces myself. AI only gives me a rough foundation; the characters, props
+                and scenes on top are mine.
+              </p>
+              <p className="about-small">
+                Each piece is made of several layers, with models on their own layer, so I can move, swap or
+                relight one part without starting over.
+              </p>
+              <p>
+                For effects and finishing I work with Higgsfield, Canva and Figma, then send you the final files
+                ready for Roblox.
+              </p>
+            </div>
+            <dl className="about-facts">
+              <div>
+                <dt>Online</dt>
+                <dd>11:00 to 00:00 German time</dd>
+              </div>
+              <div>
+                <dt>No reply yet?</dt>
+                <dd>I&apos;m probably asleep. I answer as soon as I&apos;m back.</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>Higgsfield, Canva, Figma</dd>
+              </div>
+            </dl>
           </div>
         </section>
 
