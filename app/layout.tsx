@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { Bricolage_Grotesque } from "next/font/google";
 import "../styles/globals.css";
 
+const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-sans" });
+
 export const metadata: Metadata = {
-  title: "made by Sparkle",
-  description: "made by Sparkle",
+  title: "Sparkle | Roblox thumbnails, 3D models and scenes",
+  description: "Roblox game thumbnails, 3D models and rendered scenes by Sparkle. Open for commissions on Discord: Sparkledev.",
   metadataBase: new URL("https://sw8tx.lol"),
   applicationName: "Sparkle",
   authors: [{ name: "Sparkle", url: "https://sw8tx.lol" }],
@@ -14,13 +17,12 @@ export const metadata: Metadata = {
     "sw8tx",
     "sw8tx.lol",
     "Sparkle",
-    "custom animated websites",
-    "animated portfolio",
-    "landing page design",
-    "UI UX design",
-    "responsive frontend",
-    "web design",
-    "frontend developer",
+    "Sparkledev",
+    "Roblox thumbnails",
+    "Roblox GFX",
+    "Roblox 3D models",
+    "Roblox game icons",
+    "Roblox renders",
   ],
   alternates: {
     canonical: "https://sw8tx.lol",
@@ -43,8 +45,8 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "sw8tx | Sparkle Custom Animated Websites and Portfolios",
-    description: "Custom animated websites, landing pages, portfolios and responsive frontend by Sparkle.",
+    title: "Sparkle | Roblox thumbnails, 3D models and scenes",
+    description: "Roblox game thumbnails, 3D models and rendered scenes by Sparkle.",
     url: "https://sw8tx.lol",
     siteName: "Sparkle",
     images: [{ url: "/logo-transparent.png", width: 1024, height: 1024, alt: "Sparkle Logo" }],
@@ -52,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "sw8tx | Sparkle Custom Animated Websites and Portfolios",
-    description: "Custom animated websites, landing pages, portfolios and responsive frontend by Sparkle.",
+    title: "Sparkle | Roblox thumbnails, 3D models and scenes",
+    description: "Roblox game thumbnails, 3D models and rendered scenes by Sparkle.",
     images: ["/logo-transparent.png"],
   },
   icons: {
@@ -75,12 +77,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       url: "https://sw8tx.lol",
     },
     description:
-      "Custom animated websites, landing pages, portfolios, UI/UX design and responsive frontend by Sparkle.",
+      "Roblox game thumbnails, 3D models and rendered scenes by Sparkle.",
     inLanguage: ["en", "de"],
   };
 
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-scroll-behavior="smooth" className={sans.variable}>
       <body>
         <script
           type="application/ld+json"

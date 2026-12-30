@@ -1,75 +1,335 @@
 "use client";
 
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-const message = "made by Sparkle";
-const letters = Array.from(message);
+const DISCORD = "Sparkledev";
+const MESSAGE_LIMIT = 1000;
 
-type CursorPosition = { x: number; y: number } | null;
+type Kind = "Thumbnail" | "3D model" | "Scene";
 
-export function HomePageClient() {
-  const [cursor, setCursor] = useState<CursorPosition>(null);
-  function handlePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    setCursor({
-      x: (event.clientX - bounds.left) / bounds.width,
-      y: (event.clientY - bounds.top) / bounds.height,
-    });
+type Piece = {
+  slug: string;
+  title: string;
+  kind: Kind;
+  alt: string;
+  width: number;
+  height: number;
+  single?: boolean;
+};
+
+const work: Piece[] = [
+  {
+    slug: "locker-hunt",
+    title: "Locker hunt",
+    kind: "Scene",
+    alt: "A scared white blocky character hides by school lockers with a flashlight while a tall black creature with a glowing grin leans around the corner.",
+    width: 1600,
+    height: 900,
+  },
+  {
+    slug: "sandwich-shop",
+    title: "Sandwich shop",
+    kind: "Thumbnail",
+    alt: "Before and after split: a chef sells a sandwich for $5 in a cracked storeroom, then serves customers in a bright bakery for $250,000.",
+    width: 1600,
+    height: 900,
+  },
+  {
+    slug: "lion-grab",
+    title: "Lion grab",
+    kind: "Thumbnail",
+    alt: "First-person view of two blocky hands reaching for a startled low-poly lion standing in a yellow ring.",
+    width: 1600,
+    height: 900,
+  },
+  {
+    slug: "forge-totems",
+    title: "Forge totems",
+    kind: "3D model",
+    alt: "Glowing low-poly totem towers in purple, gold, white and teal standing on a grass field at night in a Roblox game.",
+    width: 958,
+    height: 433,
+    single: true,
+  },
+];
+
+const services: { kind: Kind; title: string; text: string; items: string[] }[] = [
+  {
+    kind: "Thumbnail",
+    title: "Thumbnails",
+    text: "One clear moment that still reads on a phone screen, so players stop scrolling and press Play.",
+    items: ["Game thumbnails in 1920×1080", "Game icons", "Game pass and product icons", "Before/after splits and POV shots"],
+  },
+  {
+    kind: "3D model",
+    title: "3D models",
+    text: "Models made for Roblox: right scale, clean pivot, ready to drop into Studio.",
+    items: ["Props and weapons", "Characters and pets", "Buildings and map pieces", "Matching sets like the forge totems"],
+  },
+  {
+    kind: "Scene",
+    title: "Scenes",
+    text: "Rendered scenes and short animations for trailers, ads and your game page.",
+    items: ["Rendered key art", "Short animated loops", "Trailer shots", "Ad creatives"],
+  },
+];
+
+type CopyState = { key: string; ok: boolean } | null;
+
+function useCopy() {
+  const [state, setState] = useState<CopyState>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  async function copy(text: string, key: string) {
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      ok = false;
+    }
+    setState({ key, ok });
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setState(null), 2200);
   }
 
+  return { state, copy };
+}
+
+export function HomePageClient() {
+  const { state, copy } = useCopy();
+  const [open, setOpen] = useState<Piece | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [kind, setKind] = useState<Kind>("Thumbnail");
+  const [brief, setBrief] = useState("");
+  const year = new Date().getFullYear();
+
+  function showPiece(piece: Piece) {
+    setOpen(piece);
+    dialogRef.current?.showModal();
+  }
+
+  function discordLabel(key: string, idle: string) {
+    if (state?.key !== key) return idle;
+    return state.ok ? `Copied ${DISCORD}` : `Copy blocked. Username: ${DISCORD}`;
+  }
+
+  function discordButton(id: string, idle = `Copy Discord: ${DISCORD}`) {
+    return (
+      <button type="button" className="btn btn-discord" onClick={() => copy(DISCORD, id)}>
+        {discordLabel(id, idle)}
+      </button>
+    );
+  }
+
+  const message = `Hey ${DISCORD}, I'd like a ${kind.toLowerCase()}.\n\n${brief.trim()}`;
+
   return (
-    <main
-      className={`sparkle-stage${cursor ? " has-cursor" : ""}`}
-      style={
-        {
-          "--cursor-x": `${(cursor?.x ?? 0.5) * 100}%`,
-          "--cursor-y": `${(cursor?.y ?? 0.5) * 100}%`,
-        } as CSSProperties
-      }
-      onPointerMove={handlePointerMove}
-      onPointerLeave={() => setCursor(null)}
-      aria-label="Interactive made by Sparkle lettering"
-    >
-      <p className="sparkle-credit" aria-label={message}>
-        {letters.map((letter, index) => {
-          const isSpace = letter === " ";
-          const letterX = 0.36 + (index / (letters.length - 1)) * 0.28;
-          const letterY = 0.5;
-          const distanceX = letterX - (cursor?.x ?? 0.5);
-          const distanceY = letterY - (cursor?.y ?? 0.5);
-          const distance = Math.hypot(distanceX, distanceY);
-          const force = cursor ? Math.max(0, 1 - distance / 0.22) ** 2 : 0;
-          const offsetX = distance === 0 ? 0 : (distanceX / distance) * force * 72;
-          const offsetY = distance === 0 ? 0 : (distanceY / distance) * force * 60;
+    <div className="home">
+      <header className="topbar">
+        <a className="brand" href="#top">
+          <img src="/logo-transparent.png" alt="" width={28} height={28} />
+          Sparkle
+        </a>
+        <nav className="topnav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        {discordButton("top", DISCORD)}
+      </header>
 
-          return (
-            <span
-              className={isSpace ? "sparkle-letter sparkle-space" : "sparkle-letter"}
-              key={`${letter}-${index}`}
-              style={{
-                transform: `translate3d(${offsetX}px, ${offsetY}px, 0)`,
+      <main id="top">
+        <section className="hero">
+          <div className="hero-copy">
+            <p className="status">Open for commissions</p>
+            <h1>Thumbnails, 3D models and scenes for Roblox games.</h1>
+            <p className="lede">
+              I&apos;m Sparkle. I make the art players see before they press Play: thumbnails that get clicks,
+              models ready for Studio, and rendered scenes for trailers and ads.
+            </p>
+            <div className="actions">
+              <a className="btn btn-light" href="#work">
+                See the work
+              </a>
+              {discordButton("hero")}
+            </div>
+          </div>
+
+          <div className="stickers" aria-hidden="true">
+            {work.slice(0, 3).map((piece, index) => (
+              <img
+                key={piece.slug}
+                className={`sticker sticker-${index + 1}`}
+                src={`/work/${piece.slug}-sm.webp`}
+                alt=""
+                width={800}
+                height={450}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="section" id="work" aria-labelledby="work-title">
+          <div className="section-head">
+            <h2 id="work-title">Work</h2>
+            <p>Click a piece to see it full size.</p>
+          </div>
+          <ul className="gallery">
+            {work.map((piece) => (
+              <li key={piece.slug}>
+                <button type="button" className="piece" onClick={() => showPiece(piece)}>
+                  <img
+                    src={`/work/${piece.slug}.webp`}
+                    srcSet={piece.single ? undefined : `/work/${piece.slug}-sm.webp 800w, /work/${piece.slug}.webp 1600w`}
+                    sizes={piece.single ? undefined : "(max-width: 720px) 100vw, 1180px"}
+                    alt={piece.alt}
+                    width={piece.width}
+                    height={piece.height}
+                    loading="lazy"
+                  />
+                  <span className="piece-caption">
+                    <span>{piece.title}</span>
+                    <span className="muted">{piece.kind}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="section" id="services" aria-labelledby="services-title">
+          <div className="section-head">
+            <h2 id="services-title">What I make</h2>
+            <p>Prices depend on the piece. Tell me what you need and I&apos;ll quote it on Discord.</p>
+          </div>
+          <div className="services">
+            {services.map((service) => (
+              <article className="service" key={service.kind}>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <ul>
+                  {service.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className="text-btn"
+                  onClick={() => {
+                    setKind(service.kind);
+                    document.getElementById("brief")?.focus();
+                  }}
+                >
+                  Ask for a quote
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section contact" id="contact" aria-labelledby="contact-title">
+          <div className="section-head">
+            <h2 id="contact-title">Tell me about your game.</h2>
+            <p>Write what you need, copy the message, and send it to me as a DM on Discord.</p>
+          </div>
+
+          <div className="contact-grid">
+            <form
+              className="brief"
+              onSubmit={(event) => {
+                event.preventDefault();
+                copy(message, "brief");
               }}
-              aria-hidden="true"
             >
-              <span
-                className="sparkle-letter-sway"
-                style={{ animationDelay: `${index * -0.16}s` }}
-              >
-                {isSpace ? "\u00a0" : letter}
-              </span>
-            </span>
-          );
-        })}
-      </p>
+              <fieldset className="kinds">
+                <legend>What do you need?</legend>
+                {services.map((service) => (
+                  <label key={service.kind} className={kind === service.kind ? "kind is-on" : "kind"}>
+                    <input
+                      type="radio"
+                      name="kind"
+                      value={service.kind}
+                      checked={kind === service.kind}
+                      onChange={() => setKind(service.kind)}
+                    />
+                    {service.title}
+                  </label>
+                ))}
+              </fieldset>
 
-      <footer className="sparkle-footer" aria-label="Legal links">
-        <nav className="sparkle-legal" aria-label="Legal">
+              <label className="field-label" htmlFor="brief">
+                Your game and what the {kind.toLowerCase()} should show
+              </label>
+              <textarea
+                id="brief"
+                value={brief}
+                maxLength={MESSAGE_LIMIT}
+                rows={6}
+                required
+                placeholder="My game is a horror escape. I want the monster peeking around a corner while the player hides."
+                onChange={(event) => setBrief(event.target.value)}
+              />
+              <div className="brief-foot">
+                <span className="muted">
+                  {brief.length}/{MESSAGE_LIMIT}
+                </span>
+                <button type="submit" className="btn btn-light">
+                  {state?.key === "brief" ? (state.ok ? "Message copied" : "Copy blocked") : "Copy message"}
+                </button>
+              </div>
+            </form>
+
+            <div className="handle">
+              <p className="muted">Discord</p>
+              <button type="button" className="handle-name" onClick={() => copy(DISCORD, "handle")}>
+                {DISCORD}
+              </button>
+              <p className="muted">
+                {state?.key === "handle" && state.ok
+                  ? "Copied. Search for it in Discord and send a DM."
+                  : "Click the name to copy it."}
+              </p>
+            </div>
+          </div>
+
+          <p className="sr-only" aria-live="polite">
+            {state?.ok ? "Copied to clipboard." : state ? `Copy blocked. The Discord username is ${DISCORD}.` : ""}
+          </p>
+        </section>
+      </main>
+
+      <footer className="home-footer">
+        <span>(C) {year} Sparkle</span>
+        <nav aria-label="Legal">
           <a href="/tos">Terms</a>
           <a href="/privacy">Privacy</a>
           <a href="/refund">Refund</a>
         </nav>
       </footer>
-    </main>
+
+      <dialog
+        ref={dialogRef}
+        className="viewer"
+        aria-label={open?.title ?? "Artwork"}
+        onClose={() => setOpen(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close();
+        }}
+      >
+        {open && (
+          <>
+            <img src={`/work/${open.slug}.webp`} alt={open.alt} width={open.width} height={open.height} />
+            <div className="viewer-bar">
+              <span>
+                {open.title} <span className="muted">{open.kind}</span>
+              </span>
+              <button type="button" className="text-btn" onClick={() => dialogRef.current?.close()}>
+                Close
+              </button>
+            </div>
+          </>
+        )}
+      </dialog>
+    </div>
   );
 }
