@@ -435,6 +435,13 @@ export function HomePageClient() {
                 <dd>I&apos;m probably asleep. I answer as soon as I&apos;m back.</dd>
               </div>
               <div>
+                <dt>Paying with a gamepass?</dt>
+                <dd>
+                  Roblox keeps 30% of every gamepass sale. Add that on top of the price yourself, I don&apos;t cover
+                  it.
+                </dd>
+              </div>
+              <div>
                 <dt>Tools</dt>
                 <dd>Higgsfield, Canva, Figma</dd>
               </div>
