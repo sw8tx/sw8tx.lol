@@ -15,6 +15,9 @@ type Piece = {
   width: number;
   height: number;
   single?: boolean;
+  tall?: boolean;
+  /* playing time; set when /work/<slug>.mp4 exists */
+  video?: string;
 };
 
 const work: Piece[] = [
@@ -25,6 +28,17 @@ const work: Piece[] = [
     alt: "A scared white blocky character hides by school lockers with a flashlight while a tall black creature with a glowing grin leans around the corner.",
     width: 1600,
     height: 900,
+  },
+  {
+    slug: "snow-limo",
+    title: "Snow limo",
+    kind: "Scene",
+    alt: "A green and gold limousine with a SPARKLE plate bursts through deep snow inside an old hangar.",
+    width: 720,
+    height: 1280,
+    single: true,
+    tall: true,
+    video: "0:20",
   },
   {
     slug: "sandwich-shop",
@@ -51,7 +65,37 @@ const work: Piece[] = [
     height: 433,
     single: true,
   },
+  {
+    slug: "mystery-house",
+    title: "Mystery house",
+    kind: "3D model",
+    alt: "A low-poly wizard shop with a purple pointed-hat roof, a glowing pink clock and a magic circle by the door.",
+    width: 1600,
+    height: 900,
+    single: true,
+  },
+  {
+    slug: "spider-gate",
+    title: "Slime spider gate",
+    kind: "3D model",
+    alt: "A stone gate dripping with green slime, with a spider web between the pillars and a purple spider on the chain.",
+    width: 720,
+    height: 1280,
+    single: true,
+    video: "0:18",
+  },
+  {
+    slug: "model-set",
+    title: "Downforge model set",
+    kind: "3D model",
+    alt: "Every model from the game Downforge laid out on one floor: floating islands, houses, trees, props and tools.",
+    width: 1600,
+    height: 900,
+    single: true,
+  },
 ];
+
+const heroSlugs = ["locker-hunt", "sandwich-shop", "lion-grab"];
 
 const services: { kind: Kind; title: string; text: string; items: string[] }[] = [
   {
@@ -156,7 +200,7 @@ export function HomePageClient() {
           </div>
 
           <div className="stickers" aria-hidden="true">
-            {work.slice(0, 3).map((piece, index) => (
+            {work.filter((piece) => heroSlugs.includes(piece.slug)).map((piece, index) => (
               <img
                 key={piece.slug}
                 className={`sticker sticker-${index + 1}`}
@@ -176,8 +220,13 @@ export function HomePageClient() {
           </div>
           <ul className="gallery">
             {work.map((piece) => (
-              <li key={piece.slug}>
-                <button type="button" className="piece" onClick={() => showPiece(piece)}>
+              <li key={piece.slug} className={piece.tall ? "is-tall" : undefined}>
+                <button
+                  type="button"
+                  className="piece"
+                  onClick={() => showPiece(piece)}
+                  aria-label={piece.video ? `Play ${piece.title}, ${piece.video}` : undefined}
+                >
                   <img
                     src={`/work/${piece.slug}.webp`}
                     srcSet={piece.single ? undefined : `/work/${piece.slug}-sm.webp 800w, /work/${piece.slug}.webp 1600w`}
@@ -187,6 +236,12 @@ export function HomePageClient() {
                     height={piece.height}
                     loading="lazy"
                   />
+                  {piece.video && (
+                    <span className="play" aria-hidden="true">
+                      <span className="play-icon" />
+                      {piece.video}
+                    </span>
+                  )}
                   <span className="piece-caption">
                     <span>{piece.title}</span>
                     <span className="muted">{piece.kind}</span>
@@ -318,7 +373,20 @@ export function HomePageClient() {
       >
         {open && (
           <>
-            <img src={`/work/${open.slug}.webp`} alt={open.alt} width={open.width} height={open.height} />
+            {open.video ? (
+              <video
+                src={`/work/${open.slug}.mp4`}
+                poster={`/work/${open.slug}.webp`}
+                width={open.width}
+                height={open.height}
+                controls
+                autoPlay
+                playsInline
+                aria-label={open.alt}
+              />
+            ) : (
+              <img src={`/work/${open.slug}.webp`} alt={open.alt} width={open.width} height={open.height} />
+            )}
             <div className="viewer-bar">
               <span>
                 {open.title} <span className="muted">{open.kind}</span>
