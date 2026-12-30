@@ -68,6 +68,22 @@ const work: Piece[] = [
     height: 900,
   },
   {
+    slug: "rank-climb",
+    title: "Rank 30 to rank 1",
+    kind: "Thumbnail",
+    alt: "Split image: a frog-hat Roblox player with a pistol behind a broken snowy barricade as #30, and the same player crowned with a golden shotgun and treasure as #1 while a horned rival waves a white flag.",
+    width: 1600,
+    height: 900,
+  },
+  {
+    slug: "tiger-grab",
+    title: "Tiger grab",
+    kind: "Thumbnail",
+    alt: "A grinning Roblox player stretches a giant white arm across a blocky farm to grab a screaming tiger while a pig and a cow watch.",
+    width: 1600,
+    height: 900,
+  },
+  {
     slug: "forge-totems",
     title: "Forge totems",
     kind: "3D model",
@@ -97,7 +113,7 @@ const work: Piece[] = [
 ];
 
 const FEATURE = "snow-limo";
-const rotation = ["locker-hunt", "sandwich-shop", "lion-grab", "forge-totems", "mystery-house"];
+const rotation = ["locker-hunt", "rank-climb", "sandwich-shop", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
 const headline = "Thumbnails, 3D models and scenes for Roblox games.";
 
 function small(piece: Piece) {
