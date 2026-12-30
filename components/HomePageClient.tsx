@@ -76,6 +76,31 @@ const work: Piece[] = [
     height: 900,
   },
   {
+    slug: "crown-steal",
+    title: "Crown steal",
+    kind: "Thumbnail",
+    alt: "A frog-hat Roblox player leaps through a snowy blocky world and snatches the golden crown off a shocked red samurai while a penguin watches.",
+    width: 1600,
+    height: 900,
+  },
+  {
+    slug: "samurai-callout",
+    title: "Samurai callout",
+    kind: "Thumbnail",
+    alt: "A smug frog-hat Roblox player points at a crying red samurai hiding behind a wooden barricade in the snow.",
+    width: 1600,
+    height: 900,
+  },
+  {
+    slug: "frog-icon",
+    title: "Game icon",
+    kind: "Thumbnail",
+    alt: "Square game icon: a grinning frog-hat Roblox player wearing a golden crown, with a panicked red samurai behind him.",
+    width: 1600,
+    height: 900,
+    single: true,
+  },
+  {
     slug: "tiger-grab",
     title: "Tiger grab",
     kind: "Thumbnail",
@@ -113,7 +138,7 @@ const work: Piece[] = [
 ];
 
 const FEATURE = "snow-limo";
-const rotation = ["locker-hunt", "rank-climb", "sandwich-shop", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
+const rotation = ["locker-hunt", "rank-climb", "crown-steal", "sandwich-shop", "samurai-callout", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
 const headline = "Thumbnails, 3D models and scenes for Roblox games.";
 
 function small(piece: Piece) {
