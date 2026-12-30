@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
 const DISCORD = "Sparkledev";
 const MESSAGE_LIMIT = 1000;
@@ -30,6 +31,17 @@ const work: Piece[] = [
     height: 900,
   },
   {
+    slug: "spider-gate",
+    title: "Slime spider gate",
+    kind: "3D model",
+    alt: "A stone gate dripping with green slime, with a spider web between the pillars and a purple spider on the chain.",
+    width: 720,
+    height: 1280,
+    single: true,
+    tall: true,
+    video: "0:18",
+  },
+  {
     slug: "snow-limo",
     title: "Snow limo",
     kind: "Scene",
@@ -37,7 +49,6 @@ const work: Piece[] = [
     width: 720,
     height: 1280,
     single: true,
-    tall: true,
     video: "0:20",
   },
   {
@@ -75,16 +86,6 @@ const work: Piece[] = [
     single: true,
   },
   {
-    slug: "spider-gate",
-    title: "Slime spider gate",
-    kind: "3D model",
-    alt: "A stone gate dripping with green slime, with a spider web between the pillars and a purple spider on the chain.",
-    width: 720,
-    height: 1280,
-    single: true,
-    video: "0:18",
-  },
-  {
     slug: "model-set",
     title: "Downforge model set",
     kind: "3D model",
@@ -95,7 +96,13 @@ const work: Piece[] = [
   },
 ];
 
-const heroSlugs = ["locker-hunt", "sandwich-shop", "lion-grab"];
+const FEATURE = "snow-limo";
+const rotation = ["locker-hunt", "sandwich-shop", "lion-grab", "forge-totems", "mystery-house"];
+const headline = "Thumbnails, 3D models and scenes for Roblox games.";
+
+function small(piece: Piece) {
+  return piece.single ? `/work/${piece.slug}.webp` : `/work/${piece.slug}-sm.webp`;
+}
 
 const services: { kind: Kind; title: string; text: string; items: string[] }[] = [
   {
@@ -139,13 +146,42 @@ function useCopy() {
   return { state, copy };
 }
 
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return reduced;
+}
+
 export function HomePageClient() {
   const { state, copy } = useCopy();
+  const reduced = useReducedMotion();
   const [open, setOpen] = useState<Piece | null>(null);
+  const [shown, setShown] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const heroVideo = useRef<HTMLVideoElement>(null);
   const [kind, setKind] = useState<Kind>("Thumbnail");
   const [brief, setBrief] = useState("");
   const year = new Date().getFullYear();
+
+  const feature = work.find((piece) => piece.slug === FEATURE)!;
+  const gallery = work.filter((piece) => piece.slug !== FEATURE);
+  const rotating = rotation.map((slug) => work.find((piece) => piece.slug === slug)!);
+
+  useEffect(() => {
+    if (reduced) {
+      heroVideo.current?.pause();
+      return;
+    }
+    heroVideo.current?.play().catch(() => {});
+    const id = setInterval(() => setShown((index) => (index + 1) % rotation.length), 2600);
+    return () => clearInterval(id);
+  }, [reduced]);
 
   function showPiece(piece: Piece) {
     setOpen(piece);
@@ -159,13 +195,14 @@ export function HomePageClient() {
 
   function discordButton(id: string, idle = `Copy Discord: ${DISCORD}`) {
     return (
-      <button type="button" className="btn btn-discord" onClick={() => copy(DISCORD, id)}>
+      <button type="button" className="btn btn-pink" onClick={() => copy(DISCORD, id)}>
         {discordLabel(id, idle)}
       </button>
     );
   }
 
   const message = `Hey ${DISCORD}, I'd like a ${kind.toLowerCase()}.\n\n${brief.trim()}`;
+  const toast = state ? (state.ok ? (state.key === "brief" ? "Message copied. Paste it in a Discord DM." : `Copied ${DISCORD}`) : `Copy blocked. The Discord username is ${DISCORD}.`) : "";
 
   return (
     <div className="home">
@@ -186,40 +223,81 @@ export function HomePageClient() {
         <section className="hero">
           <div className="hero-copy">
             <p className="status">Open for commissions</p>
-            <h1>Thumbnails, 3D models and scenes for Roblox games.</h1>
+            <h1 aria-label={headline}>
+              {headline.split(" ").map((word, index) => (
+                <Fragment key={index}>
+                  <span className="word" style={{ "--i": index } as CSSProperties} aria-hidden="true">
+                    {word}
+                  </span>{" "}
+                </Fragment>
+              ))}
+            </h1>
             <p className="lede">
               I&apos;m Sparkle. I make the art players see before they press Play: thumbnails that get clicks,
               models ready for Studio, and rendered scenes for trailers and ads.
             </p>
             <div className="actions">
-              <a className="btn btn-light" href="#work">
+              <a className="btn btn-black" href="#work">
                 See the work
               </a>
               {discordButton("hero")}
             </div>
           </div>
 
-          <div className="stickers" aria-hidden="true">
-            {work.filter((piece) => heroSlugs.includes(piece.slug)).map((piece, index) => (
-              <img
-                key={piece.slug}
-                className={`sticker sticker-${index + 1}`}
-                src={`/work/${piece.slug}-sm.webp`}
-                alt=""
-                width={800}
-                height={450}
+          <div className="stage">
+            <button
+              type="button"
+              className="feature"
+              onClick={() => showPiece(feature)}
+              aria-label={`Play ${feature.title} with sound, ${feature.video}`}
+            >
+              <video
+                ref={heroVideo}
+                src={`/work/${feature.slug}.mp4`}
+                poster={`/work/${feature.slug}.webp`}
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
               />
-            ))}
+              <span className="feature-tag">My biggest project: {feature.title}</span>
+              <span className="sound-pill">
+                <span className="play-icon" />
+                Watch with sound
+              </span>
+            </button>
+
+            <div className="rotator" aria-hidden="true">
+              {rotating.map((piece, index) => (
+                <img
+                  key={piece.slug}
+                  className={index === shown ? "is-on" : undefined}
+                  src={small(piece)}
+                  alt=""
+                  width={800}
+                  height={450}
+                />
+              ))}
+            </div>
           </div>
         </section>
+
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker-track">
+            {[...gallery, ...gallery].map((piece, index) => (
+              <img key={index} src={small(piece)} alt="" width={240} height={135} loading="lazy" />
+            ))}
+          </div>
+        </div>
 
         <section className="section" id="work" aria-labelledby="work-title">
           <div className="section-head">
             <h2 id="work-title">Work</h2>
-            <p>Click a piece to see it full size.</p>
+            <p>Click a piece to see it full size. The ones with a play button are videos.</p>
           </div>
           <ul className="gallery">
-            {work.map((piece) => (
+            {gallery.map((piece) => (
               <li key={piece.slug} className={piece.tall ? "is-tall" : undefined}>
                 <button
                   type="button"
@@ -249,10 +327,16 @@ export function HomePageClient() {
                 </button>
               </li>
             ))}
+            <li>
+              <a className="piece-cta" href="#contact">
+                <span className="cta-big">Your game next?</span>
+                <span>Tell me what you need</span>
+              </a>
+            </li>
           </ul>
         </section>
 
-        <section className="section" id="services" aria-labelledby="services-title">
+        <section className="section services-band" id="services" aria-labelledby="services-title">
           <div className="section-head">
             <h2 id="services-title">What I make</h2>
             <p>Prices depend on the piece. Tell me what you need and I&apos;ll quote it on Discord.</p>
@@ -328,28 +412,20 @@ export function HomePageClient() {
                 <span className="muted">
                   {brief.length}/{MESSAGE_LIMIT}
                 </span>
-                <button type="submit" className="btn btn-light">
+                <button type="submit" className="btn btn-black">
                   {state?.key === "brief" ? (state.ok ? "Message copied" : "Copy blocked") : "Copy message"}
                 </button>
               </div>
             </form>
 
             <div className="handle">
-              <p className="muted">Discord</p>
+              <p>Discord</p>
               <button type="button" className="handle-name" onClick={() => copy(DISCORD, "handle")}>
                 {DISCORD}
               </button>
-              <p className="muted">
-                {state?.key === "handle" && state.ok
-                  ? "Copied. Search for it in Discord and send a DM."
-                  : "Click the name to copy it."}
-              </p>
+              <p>Click the name to copy it, then search for it in Discord and send a DM.</p>
             </div>
           </div>
-
-          <p className="sr-only" aria-live="polite">
-            {state?.ok ? "Copied to clipboard." : state ? `Copy blocked. The Discord username is ${DISCORD}.` : ""}
-          </p>
         </section>
       </main>
 
@@ -361,6 +437,10 @@ export function HomePageClient() {
           <a href="/refund">Refund</a>
         </nav>
       </footer>
+
+      <p className={toast ? "toast is-on" : "toast"} role="status">
+        {toast}
+      </p>
 
       <dialog
         ref={dialogRef}
