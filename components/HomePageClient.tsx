@@ -322,6 +322,14 @@ export function HomePageClient() {
           </div>
         </section>
 
+        <div className="ticker" aria-hidden="true">
+          <div className="ticker-track">
+            {[...gallery, ...gallery].map((piece, index) => (
+              <img key={index} src={small(piece)} alt="" width={240} height={135} loading="lazy" />
+            ))}
+          </div>
+        </div>
+
         <section className="section" id="work" aria-labelledby="work-title">
           <div className="section-head">
             <h2 id="work-title">Work</h2>

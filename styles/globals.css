@@ -297,6 +297,39 @@ body:has(.home) {
   transform: rotate(-6deg) scale(1) translateY(0);
 }
 
+/* Endless strip of the work */
+.ticker {
+  overflow: hidden;
+  padding: 18px 0;
+  border-block: var(--edge);
+  background: var(--ink);
+  rotate: -1.2deg;
+  margin-inline: -20px;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: slide 42s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker img {
+  width: 240px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 3px solid var(--lime);
+  border-radius: 12px;
+}
+
+.ticker img:nth-child(3n + 2) {
+  border-color: var(--pink);
+}
+
 /* Sections */
 .section {
   padding: 88px 0;
@@ -836,6 +869,10 @@ body:has(.home) {
   .about-card {
     padding: 20px;
   }
+
+  .ticker img {
+    width: 180px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -844,6 +881,12 @@ body:has(.home) {
   .toast {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
   }
 }
 
