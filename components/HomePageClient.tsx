@@ -1,7 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const DISCORD = "Sparkledev";
 const MESSAGE_LIMIT = 1000;
@@ -76,6 +75,14 @@ const work: Piece[] = [
     height: 900,
   },
   {
+    slug: "hammer-smash",
+    title: "Hammer smash",
+    kind: "Thumbnail",
+    alt: "Split image: a nervous noob taps an egg with a wooden hammer for +$1, while a grinning player smashes lava with a flaming golden hammer for +$5B next to a rainbow dragon and a golden egg.",
+    width: 1600,
+    height: 900,
+  },
+  {
     slug: "crown-steal",
     title: "Crown steal",
     kind: "Thumbnail",
@@ -138,8 +145,7 @@ const work: Piece[] = [
 ];
 
 const FEATURE = "snow-limo";
-const rotation = ["locker-hunt", "rank-climb", "crown-steal", "sandwich-shop", "samurai-callout", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
-const headline = "Thumbnails, 3D models and scenes for Roblox games.";
+const rotation = ["locker-hunt", "rank-climb", "hammer-smash", "crown-steal", "sandwich-shop", "samurai-callout", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
 
 function small(piece: Piece) {
   return piece.single ? `/work/${piece.slug}.webp` : `/work/${piece.slug}-sm.webp`;
@@ -149,19 +155,19 @@ const services: { kind: Kind; title: string; text: string; items: string[] }[] =
   {
     kind: "Thumbnail",
     title: "Thumbnails",
-    text: "One clear moment that still reads on a phone screen, so players stop scrolling and press Play.",
+    text: "Made to still read when it's tiny on a phone.",
     items: ["Game thumbnails in 1920×1080", "Game icons", "Game pass and product icons", "Before/after splits and POV shots"],
   },
   {
     kind: "3D model",
     title: "3D models",
-    text: "Models made for Roblox: right scale, clean pivot, ready to drop into Studio.",
-    items: ["Props and weapons", "Characters and pets", "Buildings and map pieces", "Matching sets like the forge totems"],
+    text: "Sized for Roblox and ready to drop into Studio.",
+    items: ["Props and weapons", "Characters and pets", "Buildings and map pieces", "Sets, like the forge totems"],
   },
   {
     kind: "Scene",
     title: "Scenes",
-    text: "Rendered scenes and short animations for trailers, ads and your game page.",
+    text: "Rendered shots and short clips, like the snow limo.",
     items: ["Rendered key art", "Short animated loops", "Trailer shots", "Ad creatives"],
   },
 ];
@@ -264,19 +270,10 @@ export function HomePageClient() {
       <main id="top">
         <section className="hero">
           <div className="hero-copy">
-            <p className="status">Open for commissions</p>
-            <h1 aria-label={headline}>
-              {headline.split(" ").map((word, index) => (
-                <Fragment key={index}>
-                  <span className="word" style={{ "--i": index } as CSSProperties} aria-hidden="true">
-                    {word}
-                  </span>{" "}
-                </Fragment>
-              ))}
-            </h1>
+            <h1>Roblox thumbnails, models and scenes.</h1>
             <p className="lede">
-              I make the art players see before they press Play: thumbnails that get clicks,
-              models ready for Studio, and rendered scenes for trailers and ads.
+              I do thumbnails and icons for Roblox games, plus the 3D models and rendered scenes behind them.
+              Everything below is my own work. Send me your idea on Discord and I&apos;ll tell you the price.
             </p>
             <div className="actions">
               <a className="btn btn-black" href="#work">
@@ -325,18 +322,10 @@ export function HomePageClient() {
           </div>
         </section>
 
-        <div className="ticker" aria-hidden="true">
-          <div className="ticker-track">
-            {[...gallery, ...gallery].map((piece, index) => (
-              <img key={index} src={small(piece)} alt="" width={240} height={135} loading="lazy" />
-            ))}
-          </div>
-        </div>
-
         <section className="section" id="work" aria-labelledby="work-title">
           <div className="section-head">
             <h2 id="work-title">Work</h2>
-            <p>Click a piece to see it full size. The ones with a play button are videos.</p>
+            <p>Click any piece to open it. The ones with a time on them are videos.</p>
           </div>
           <ul className="gallery">
             {gallery.map((piece) => (
@@ -369,19 +358,13 @@ export function HomePageClient() {
                 </button>
               </li>
             ))}
-            <li>
-              <a className="piece-cta" href="#contact">
-                <span className="cta-big">Your game next?</span>
-                <span>Tell me what you need</span>
-              </a>
-            </li>
           </ul>
         </section>
 
         <section className="section services-band" id="services" aria-labelledby="services-title">
           <div className="section-head">
             <h2 id="services-title">What I make</h2>
-            <p>Prices depend on the piece. Tell me what you need and I&apos;ll quote it on Discord.</p>
+            <p>No fixed price list. It depends on how much is in the piece, so ask me on Discord.</p>
           </div>
           <div className="services">
             {services.map((service) => (
