@@ -75,6 +75,14 @@ const work: Piece[] = [
     height: 900,
   },
   {
+    slug: "coder-upgrade",
+    title: "Coder upgrade",
+    kind: "Thumbnail",
+    alt: "Split image: a player sits on a cardboard box typing on an old laptop for +1, next to the same player in a gaming chair at a glowing multi-monitor setup in a busy office earning +999B/s.",
+    width: 1600,
+    height: 900,
+  },
+  {
     slug: "hammer-smash",
     title: "Hammer smash",
     kind: "Thumbnail",
@@ -145,7 +153,7 @@ const work: Piece[] = [
 ];
 
 const FEATURE = "snow-limo";
-const rotation = ["locker-hunt", "rank-climb", "hammer-smash", "crown-steal", "sandwich-shop", "samurai-callout", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
+const rotation = ["locker-hunt", "rank-climb", "hammer-smash", "coder-upgrade", "crown-steal", "sandwich-shop", "samurai-callout", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
 
 function small(piece: Piece) {
   return piece.single ? `/work/${piece.slug}.webp` : `/work/${piece.slug}-sm.webp`;
