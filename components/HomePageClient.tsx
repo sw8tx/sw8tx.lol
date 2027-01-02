@@ -75,6 +75,14 @@ const work: Piece[] = [
     height: 900,
   },
   {
+    slug: "barn-kick",
+    title: "Barn kick",
+    kind: "Thumbnail",
+    alt: "A grinning Roblox player slides through mud in a barn and kicks a dirty soccer ball while an angry chicken flies at him and a noob falls over in the straw.",
+    width: 1600,
+    height: 900,
+  },
+  {
     slug: "coder-upgrade",
     title: "Coder upgrade",
     kind: "Thumbnail",
@@ -153,7 +161,7 @@ const work: Piece[] = [
 ];
 
 const FEATURE = "snow-limo";
-const rotation = ["locker-hunt", "rank-climb", "hammer-smash", "coder-upgrade", "crown-steal", "sandwich-shop", "samurai-callout", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
+const rotation = ["locker-hunt", "rank-climb", "hammer-smash", "coder-upgrade", "barn-kick", "crown-steal", "sandwich-shop", "samurai-callout", "tiger-grab", "lion-grab", "forge-totems", "mystery-house"];
 
 function small(piece: Piece) {
   return piece.single ? `/work/${piece.slug}.webp` : `/work/${piece.slug}-sm.webp`;
