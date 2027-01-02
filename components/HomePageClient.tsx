@@ -383,6 +383,14 @@ export function HomePageClient() {
               </li>
             ))}
           </ul>
+          <aside className="reuse-note" aria-labelledby="reuse-title">
+            <h3 id="reuse-title">Don&apos;t reuse my work</h3>
+            <p>
+              Every piece here is mine. Reusing, reposting, editing or selling it without my permission is not allowed
+              and is copyright infringement. By reusing any of it you accept a fee of 10,000 Robux. Details are in
+              the <a href="/tos">Terms</a>.
+            </p>
+          </aside>
         </section>
 
         <section className="section services-band" id="services" aria-labelledby="services-title">

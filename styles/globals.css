@@ -519,6 +519,27 @@ body:has(.home) {
 }
 
 /* Contact */
+.reuse-note {
+  max-width: 44em;
+  margin-top: 40px;
+  padding: 18px 22px;
+  border: var(--edge);
+  border-left: 8px solid var(--pink);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.reuse-note h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.reuse-note p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
 .about-card {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);

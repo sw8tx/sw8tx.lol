@@ -42,6 +42,11 @@ const sections: LegalSection[] = [
       "All content on this platform, including the Sparkle name, logo, design, text, graphics, and software, is the intellectual property of Sparkle unless otherwise stated. You may not reproduce, distribute, modify, or publicly display platform content without prior written permission.",
   },
   {
+    title: "8a. Reuse of Portfolio Work",
+    content:
+      "All thumbnails, icons, 3D models, scenes and videos shown on sw8tx.lol were made by Sparkle. Reusing, reposting, editing, reselling or claiming any of this work as your own without written permission from Sparkle is not allowed and infringes Sparkle's copyright. By reusing any of this work without permission, you agree to pay Sparkle a fee of 10,000 Robux per piece used. This fee does not limit any other rights or claims Sparkle has under applicable law.",
+  },
+  {
     title: "9. Third-Party Services and Links",
     content:
       "The Sparkle platform may contain links to or integrations with third-party websites, platforms, or services. These are provided for convenience only. Sparkle has no control over and assumes no responsibility for third-party content, privacy policies, or practices.",
